@@ -1,0 +1,88 @@
+{
+  "name": "100-adventistas-dijeron",
+  "productName": "100 Adventistas Dijeron",
+  "version": "4.0.0",
+  "description": "100 Adventistas Dijeron — Juego estilo 100 Mexicanos Dijeron con pantalla pública, botoneras Wi-Fi y modo manual (Windows y macOS)",
+  "main": "electron/main.js",
+  "author": "Ministerio Joven Adventista",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server.js",
+    "test": "node tests/game-engine.test.js && node tests/buzzer-manager.test.js",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:all": "electron-builder --win --mac"
+  },
+  "dependencies": {
+    "express": "^4.18.3",
+    "qrcode": "^1.5.3",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "org.adventistas.cienadventistasdijeron",
+    "productName": "100 Adventistas Dijeron",
+    "copyright": "Ministerio Joven Adventista",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "public/**/*",
+      "datos/default-questions.json",
+      "server.js",
+      "version.json",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "100 Adventistas Dijeron",
+      "installerLanguages": ["es_ES", "en_US"],
+      "language": "1034"
+    },
+    "portable": {
+      "artifactName": "100-Adventistas-Dijeron-${version}-Windows-Portable.exe"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.games",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["arm64", "x64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["arm64", "x64"]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "100 Adventistas Dijeron ${version}",
+      "artifactName": "100-Adventistas-Dijeron-${version}-macOS-${arch}.dmg"
+    }
+  }
+}

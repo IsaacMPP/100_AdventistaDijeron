@@ -1,0 +1,8 @@
+node_modules/
+dist/
+datos/partida.json
+datos/partida.anterior.json
+datos/audio/
+.DS_Store
+Thumbs.db
+*.log

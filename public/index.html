@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100 Adventistas Dijeron — Panel de Control</title>
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/board.css">
+  <link rel="stylesheet" href="/css/controller.css">
+</head>
+<body>
+  <!-- Selector móvil si un celular entra a la raíz -->
+  <div id="mobileBuzzerSelect">
+    <div class="card" style="width:min(420px,100%);text-align:center">
+      <img src="/assets/logo-ja.png" alt="Logo" style="max-width:86px;margin:0 auto 10px;display:block">
+      <h2 style="color:var(--gold);margin:0 0 8px">BOTONERA DIGITAL</h2>
+      <p style="color:var(--text-soft);font-size:14px;margin:0 0 16px">Elige tu equipo para usar este celular como botonera, o entra al panel del conductor con código PIN.</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button type="button" id="mobileTeam1Btn" class="btn bBlue" style="padding:16px;font-size:18px" onclick="location.href='/equipo1'">EQUIPO 1</button>
+        <button type="button" id="mobileTeam2Btn" class="btn bRed" style="padding:16px;font-size:18px" onclick="location.href='/equipo2'">EQUIPO 2</button>
+        <button type="button" id="mobileModBtn" class="btn bGray" style="padding:13px;font-size:15px">🔐 Soy el moderador (entrar al panel)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRA SUPERIOR -->
+  <nav id="mainNav">
+    <div class="navBrandWrap">
+      <img id="navBrandLogo" class="navBrandLogo" src="/assets/logo-ja.png" alt="Logo">
+      <span id="navBrandShort" class="navBrandShort">100AD</span>
+    </div>
+    <button type="button" class="navBtn active" id="nDash" data-i18n="navDashboard">Dashboard</button>
+    <button type="button" class="navBtn" id="nCtrl" data-i18n="navControl">Control</button>
+    <span id="navPinBadge" class="navPinBadge" style="display:none" title="Código temporal para tablet/iPad en Wi-Fi">PIN: ------</span>
+    <button type="button" class="navBtn publicLaunch" id="btnOpenPublic" data-i18n="navPublic">🖥 Pantalla pública</button>
+    <button type="button" class="navBtn" id="langBtn" title="Cambiar idioma / Switch language">EN</button>
+    <button type="button" class="navBtn" id="soundBtn" data-i18n="navSoundOff">🔊 Activar sonido</button>
+  </nav>
+
+  <div id="appBody">
+    <!-- ==================== DASHBOARD ==================== -->
+    <section class="view active" id="vDash">
+      <div class="dashHeader">
+        <h1 id="dashBrandTitle" class="dashTitle">Dashboard — 100 Adventistas Dijeron</h1>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn bGreen" id="btnQuickStart">▶ Iniciar / Reiniciar Juego</button>
+          <button type="button" class="btn bCyan" id="btnGoCtrlQuick">🎮 Ir al Control</button>
+        </div>
+      </div>
+
+      <div class="tabBar">
+        <button type="button" class="tabBtn on" id="tbQ" data-tab="Q" data-i18n="tabQuestions">📋 Preguntas</button>
+        <button type="button" class="tabBtn" id="tbC" data-tab="C" data-i18n="tabConfig">⚙️ Configuración</button>
+        <button type="button" class="tabBtn" id="tbS" data-tab="S" data-i18n="tabStatus">🎮 Estado del Juego</button>
+      </div>
+
+      <!-- ===== TAB PREGUNTAS ===== -->
+      <div class="tabContent on" id="tcQ">
+        <div class="card" style="margin-bottom:16px">
+          <h2 style="color:var(--gold);margin:0 0 12px;font-size:18px">Agregar pregunta</h2>
+          <div style="margin-bottom:10px">
+            <label class="lbl" for="inQ">Texto de la pregunta</label>
+            <input class="ifield" id="inQ" placeholder="Ej: Menciona un personaje bíblico que inspire fe">
+          </div>
+          <label class="lbl">Respuestas (se ordenan automáticamente por puntos)</label>
+          <div id="ansFields" style="display:flex;flex-direction:column;gap:7px;margin-top:6px"></div>
+          <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+            <button type="button" class="btn bGold btnSm" id="btnAddAnsField">+ Agregar respuesta</button>
+            <button type="button" class="btn bGreen btnSm" id="btnSaveQ">💾 Guardar pregunta</button>
+            <button type="button" class="btn bGray btnSm" id="btnClearQForm">Limpiar</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <h2 style="color:var(--gold);margin:0 0 10px;font-size:18px">Importar preguntas desde Excel / CSV (sin internet)</h2>
+          <div style="color:var(--text-soft);font-size:13.5px;line-height:1.5;margin-bottom:12px">
+            Soporta archivos <b>.xlsx</b> y <b>.csv</b> 100% offline. Columnas:
+            <span style="color:var(--gold)">Pregunta | Respuesta 1 | Puntos 1 | ... | Respuesta 8 | Puntos 8</span>
+          </div>
+          <div class="configGrid2" style="align-items:end;margin-bottom:10px">
+            <div>
+              <label class="lbl" for="excelFile">Archivo de preguntas</label>
+              <input class="ifield" id="excelFile" type="file" accept=".xlsx,.csv">
+            </div>
+            <div>
+              <label class="lbl" for="excelMode">Modo de importación</label>
+              <select class="ifield" id="excelMode">
+                <option value="append">Agregar a las preguntas actuales</option>
+                <option value="replace">Reemplazar todo el banco</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <button type="button" class="btn bBlue btnSm" id="btnDownloadCsv">⬇ Descargar plantilla CSV</button>
+            <button type="button" class="btn bGray btnSm" id="btnClearExcel">Limpiar selección</button>
+          </div>
+          <div id="excelImportStatus" class="configHelp">Tip: las respuestas se ordenan automáticamente de mayor a menor puntaje.</div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+            <h2 style="color:var(--gold);margin:0;font-size:18px">Banco de preguntas (<span id="qTotalBadge">0</span>)</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <input class="ifield" id="qSearch" placeholder="🔍 Buscar pregunta..." style="width:220px;padding:7px 11px">
+              <button type="button" class="btn bGreen btnSm" id="btnExportCsv">⬇ Exportar CSV</button>
+              <button type="button" class="btn bBlue btnSm" id="btnLoadExamples">+ Ejemplos</button>
+              <button type="button" class="btn bRed btnSm" id="btnDeleteAllQ">🗑 Borrar todo</button>
+            </div>
+          </div>
+          <div id="qPagination" class="qPagination"></div>
+          <div id="qList"></div>
+        </div>
+      </div>
+
+      <!-- ===== TAB CONFIGURACIÓN (5 PESTAÑAS NATIVAS LIMPIAS) ===== -->
+      <div class="tabContent" id="tcC">
+        <div class="card">
+          <div class="configTopBar">
+            <div>
+              <h2 style="color:var(--gold);margin:0 0 4px;font-size:22px">Configuración del juego</h2>
+              <div class="configHelp" style="margin:0">Todo agrupado por categorías claras. Los cambios se sincronizan al instante con la pantalla pública y celulares.</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn bGray btnSm" id="btnRestoreCfg" data-i18n="restoreConfig">Restaurar guardados</button>
+              <button type="button" class="btn bGold" id="btnSaveCfg" data-i18n="saveConfig">💾 Guardar configuración</button>
+            </div>
+          </div>
+
+          <div class="configSubNav" id="configSubNav">
+            <button type="button" class="configSubTabBtn active" data-cfg-pane="game" data-i18n="cfgTabGame">🎮 Juego y equipos</button>
+            <button type="button" class="configSubTabBtn" data-cfg-pane="anim" data-i18n="cfgTabAnim">✨ Tablero y animaciones</button>
+            <button type="button" class="configSubTabBtn" data-cfg-pane="audio" data-i18n="cfgTabAudio">🔊 Audio y música</button>
+            <button type="button" class="configSubTabBtn" data-cfg-pane="brand" data-i18n="cfgTabBrand">🎨 Marca e idioma</button>
+            <button type="button" class="configSubTabBtn" data-cfg-pane="network" data-i18n="cfgTabNetwork">💾 Respaldo y red</button>
+          </div>
+
+          <!-- PANE 1: JUEGO Y EQUIPOS -->
+          <div class="configPane active" id="cfgPane_game">
+            <div class="configSection">
+              <h3 class="configSectionTitle">👥 Equipos y colores</h3>
+              <div class="configGrid2">
+                <div>
+                  <label class="lbl" for="cfT1">Nombre Equipo 1</label>
+                  <input class="ifield" id="cfT1" value="Equipo 1">
+                </div>
+                <div>
+                  <label class="lbl" for="cfT2">Nombre Equipo 2</label>
+                  <input class="ifield" id="cfT2" value="Equipo 2">
+                </div>
+                <div>
+                  <label class="lbl" for="cfC1">Color Equipo 1</label>
+                  <div class="colorPickerRow">
+                    <input type="color" id="cfC1" value="#1e40af">
+                    <span class="configHelp" style="margin:0">Marcador y botonera del Equipo 1.</span>
+                  </div>
+                </div>
+                <div>
+                  <label class="lbl" for="cfC2">Color Equipo 2</label>
+                  <div class="colorPickerRow">
+                    <input type="color" id="cfC2" value="#991b1b">
+                    <span class="configHelp" style="margin:0">Marcador y botonera del Equipo 2.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="configSection">
+              <h3 class="configSectionTitle">🎛️ Modo de juego</h3>
+              <div class="modeSelectorGrid">
+                <button type="button" class="modeCardBtn" id="cfgModeBuzzerBtn">
+                  <div class="modeCardTitle">📱 Con botonera Wi-Fi (celulares)</div>
+                  <div class="modeCardDesc">Cada equipo presiona en su celular al iniciar la ronda (cara a cara). Incluye modo justo por empate técnico.</div>
+                </button>
+                <button type="button" class="modeCardBtn" id="cfgModeManualBtn">
+                  <div class="modeCardTitle">🎛️ Sin botonera (control manual / volado)</div>
+                  <div class="modeCardDesc">No requiere celulares. El conductor elige quién inicia o lanza un volado 3D; el resto de reglas de 100 Mexicanos siguen automatizadas.</div>
+                </button>
+              </div>
+              <div id="cfgGameModeStatus" class="configHelp" style="margin-top:10px;color:#86e2ff;font-weight:700"></div>
+            </div>
+
+            <div class="configSection">
+              <h3 class="configSectionTitle">⚖️ Reglas de 100 Mexicanos y rondas</h3>
+              <div class="configGrid3">
+                <div>
+                  <label class="lbl" for="cfMaxErr">Tachas (X) para activar robo</label>
+                  <input class="ifield" id="cfMaxErr" type="number" min="1" max="5" value="3">
+                  <div class="configHelp">Estándar oficial: 3 tachas.</div>
+                </div>
+                <div>
+                  <label class="lbl" for="cfRounds">Rondas por partida</label>
+                  <input class="ifield" id="cfRounds" type="number" min="1" max="500" value="10">
+                  <div class="configHelp">Límite de preguntas por juego.</div>
+                </div>
+                <div>
+                  <label class="lbl" for="cfDouble">Ronda con puntos dobles (0 = ninguna)</label>
+                  <input class="ifield" id="cfDouble" type="number" min="0" max="99" value="0">
+                  <div class="configHelp">Ej. 5 hace que la ronda 5 valga x2.</div>
+                </div>
+              </div>
+
+              <div class="configGrid2" style="margin-top:14px">
+                <div>
+                  <label class="lbl" for="cfAutoNextDelay">Avance tras cerrar una ronda</label>
+                  <select class="ifield" id="cfAutoNextDelay">
+                    <option value="0">Manual (recomendado — permite revelar faltantes con calma)</option>
+                    <option value="5000">Automático: 5 segundos (si no revelas faltantes)</option>
+                    <option value="8000">Automático: 8 segundos</option>
+                    <option value="10000">Automático: 10 segundos</option>
+                    <option value="15000">Automático: 15 segundos</option>
+                  </select>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px;justify-content:center;padding-top:16px">
+                  <label style="display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#e2e8f0;cursor:pointer">
+                    <input type="checkbox" id="cfRandom" checked>
+                    <span><b>Preguntas aleatorias sin repetir</b> en cada nueva partida.</span>
+                  </label>
+                  <label style="display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#e2e8f0;cursor:pointer">
+                    <input type="checkbox" id="cfFaceoffRebuttal" checked>
+                    <span><b>Cara a cara oficial (rebote):</b> si el primero no saca la respuesta #1, el rival tiene oportunidad de superarla.</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 2: TABLERO Y ANIMACIONES -->
+          <div class="configPane" id="cfgPane_anim">
+            <div class="configSection">
+              <h3 class="configSectionTitle">✨ Animación al revelar respuestas</h3>
+              <div class="configGrid2">
+                <div>
+                  <label class="lbl" for="cfRevealAnim">Tipo de animación</label>
+                  <select class="ifield" id="cfRevealAnim">
+                    <option value="classic">Clásico (giro 3D + brillo dorado)</option>
+                    <option value="flip">Flip 3D pronunciado</option>
+                    <option value="slide">Entrada lateral</option>
+                    <option value="scale">Pop suave</option>
+                    <option value="soft">Suave limpio</option>
+                    <option value="fade">Fade elegante</option>
+                    <option value="glow">Glow de borde</option>
+                    <option value="none">Sin animación</option>
+                  </select>
+                  <div class="configHelp">Se aplica en tiempo real en la pantalla pública sin reiniciar la partida.</div>
+                </div>
+                <div>
+                  <label class="lbl" for="cfRevealSpeed">Velocidad de animación: <span id="revealSpeedLabel" style="color:var(--gold)">1.4 s</span></label>
+                  <input id="cfRevealSpeed" type="range" min="0.3" max="6" step="0.05" value="1.4" style="width:100%;margin-top:8px">
+                  <div class="configHelp">Más bajo = más rápido (0.3 s). Más alto = más dramático (6.0 s).</div>
+                </div>
+              </div>
+
+              <div style="margin-top:16px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+                  <span class="lbl" style="margin:0">Vista previa en vivo</span>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <button type="button" class="btn bBlue btnSm" id="btnPreviewLocal">▶ Probar aquí</button>
+                    <button type="button" class="btn bGold btnSm" id="btnPreviewPublic">🖥 Probar en pantalla pública</button>
+                  </div>
+                </div>
+                <div id="revealPreviewRow" class="answerRow revealed" style="max-width:680px">
+                  <span class="answerIndex">1.</span>
+                  <span class="answerText">RESPUESTA DE PRUEBA</span>
+                  <span class="answerValue">35</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 3: AUDIO Y MÚSICA -->
+          <div class="configPane" id="cfgPane_audio">
+            <div class="configSection">
+              <h3 class="configSectionTitle">🔊 Controles generales de sonido</h3>
+              <div class="configGrid2">
+                <div>
+                  <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;color:#e2e8f0;cursor:pointer">
+                    <input type="checkbox" id="cfSoundOn" checked>
+                    <span><b>Activar efectos de sonido</b><span class="configHelp" style="display:block">Los efectos del juego suenan en la Pantalla Pública para evitar ecos dobles.</span></span>
+                  </label>
+                </div>
+                <div>
+                  <label class="lbl" for="cfVol">Volumen de efectos: <span id="volLabel" style="color:var(--gold)">85%</span></label>
+                  <input id="cfVol" type="range" min="0" max="1" step="0.05" value="0.85" style="width:100%">
+                </div>
+              </div>
+            </div>
+
+            <div class="configSection">
+              <h3 class="configSectionTitle">🎵 Música de fondo</h3>
+              <div class="configGrid2" style="margin-bottom:12px">
+                <div>
+                  <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;color:#e2e8f0;cursor:pointer">
+                    <input type="checkbox" id="cfBgMusicOn">
+                    <span><b>Activar música durante la ronda</b><span class="configHelp" style="display:block">Se guarda en el servidor para sonar también en proyectores externos.</span></span>
+                  </label>
+                </div>
+                <div>
+                  <label class="lbl" for="cfBgVol">Volumen de música: <span id="bgVolLabel" style="color:var(--gold)">35%</span></label>
+                  <input id="cfBgVol" type="range" min="0" max="1" step="0.05" value="0.35" style="width:100%">
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <input type="file" id="bgMusicFile" accept="audio/*" style="display:none">
+                <button type="button" class="btn bBlue btnSm" id="btnUploadBg">📁 Cargar música (MP3/WAV/OGG)</button>
+                <button type="button" class="btn bGold btnSm" id="btnTestBg">▶ Probar música aquí</button>
+                <button type="button" class="btn bGray btnSm" id="btnStopBg">⏹ Detener</button>
+                <button type="button" class="btn bRed btnSm" id="btnClearBg">🗑 Quitar</button>
+                <span id="bgMusicStatus" class="configHelp" style="margin:0;color:#86e2ff">Sin música cargada.</span>
+              </div>
+            </div>
+
+            <div class="configSection">
+              <h3 class="configSectionTitle">🎙️ Personalizar cada efecto de sonido</h3>
+              <div class="configHelp" style="margin-top:0">Sube tus propios MP3, WAV u OGG. Se almacenan en el servidor local para que funcionen en todas las pantallas.</div>
+              <div id="customAudioGrid" class="customAudioGrid"></div>
+            </div>
+          </div>
+
+          <!-- PANE 4: MARCA E IDIOMA -->
+          <div class="configPane" id="cfgPane_brand">
+            <div class="configSection">
+              <h3 class="configSectionTitle">🌐 Idioma / Language</h3>
+              <div class="configGrid2" style="align-items:center">
+                <div>
+                  <label class="lbl" for="cfLang">Idioma del sistema</label>
+                  <select class="ifield" id="cfLang">
+                    <option value="es">Español</option>
+                    <option value="en">English</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl">Estado actual</label>
+                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                    <button type="button" class="btn bGold btnSm" id="btnLangEs">Español</button>
+                    <button type="button" class="btn bBlue btnSm" id="btnLangEn">English</button>
+                    <span id="langStatus" style="font-size:13px;font-weight:700;color:#86efac" data-i18n="langBadge">Idioma actual: Español</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="configSection">
+              <h3 class="configSectionTitle">🎨 Marca y logotipo</h3>
+              <div class="configGrid2" style="margin-bottom:14px">
+                <div>
+                  <label class="lbl" for="cfBrandShort">Nombre corto</label>
+                  <input class="ifield" id="cfBrandShort" value="100AD">
+                </div>
+                <div>
+                  <label class="lbl" for="cfBrandTitle">Título principal</label>
+                  <input class="ifield" id="cfBrandTitle" value="100 Adventistas Dijeron">
+                </div>
+                <div>
+                  <label class="lbl" for="cfBrandKicker">Organización / texto superior</label>
+                  <input class="ifield" id="cfBrandKicker" value="Ministerio Joven Adventista">
+                </div>
+                <div>
+                  <label class="lbl" for="cfBrandSubtitle">Subtítulo</label>
+                  <input class="ifield" id="cfBrandSubtitle" value="Dinámico · juvenil · estilo JA">
+                </div>
+              </div>
+
+              <div class="brandUploadWrap">
+                <div class="brandPreviewCard">
+                  <img id="brandLogoPreview" class="brandPreviewImg" src="/assets/logo-ja.png" alt="Logo preview">
+                  <div class="configHelp">Proporción original preservada (sin estirarse).</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <input type="file" id="cfBrandLogoFile" accept="image/*" style="display:none">
+                  <div class="configHelp" style="margin:0">Sube tu logo en PNG, JPG o SVG. Se mostrará en Control, Pantalla Pública y Botoneras.</div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <button type="button" class="btn bBlue btnSm" id="btnUploadLogo">📁 Subir logo</button>
+                    <button type="button" class="btn bGray btnSm" id="btnClearLogo">Quitar logo</button>
+                    <button type="button" class="btn bGold btnSm" id="btnRestoreBrand">Restaurar marca JA</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 5: RESPALDO Y RED -->
+          <div class="configPane" id="cfgPane_network">
+            <div class="configSection">
+              <h3 class="configSectionTitle">📶 Red Wi-Fi y acceso desde tableta/iPad</h3>
+              <div class="configGrid2">
+                <div>
+                  <label class="lbl" for="cfPreferredIp">Dirección IP para códigos QR</label>
+                  <select class="ifield" id="cfPreferredIp">
+                    <option value="">Automática (prioriza Wi-Fi real y filtra adaptadores virtuales)</option>
+                  </select>
+                  <div class="configHelp">Si tu laptop tiene varias redes (Wi-Fi + Ethernet/VPN), elige aquí la red donde están los celulares.</div>
+                </div>
+                <div>
+                  <label class="lbl">PIN temporal para tableta / iPad</label>
+                  <div style="display:flex;align-items:center;gap:12px;margin-top:6px">
+                    <span id="cfgPinValue" style="font-family:var(--font-display);font-size:32px;letter-spacing:6px;color:var(--gold)">------</span>
+                    <span class="configHelp" style="margin:0">Cambia automáticamente en cada inicio del programa.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="configSection">
+              <h3 class="configSectionTitle">💾 Respaldo completo (preguntas + configuración + audios)</h3>
+              <p class="configHelp" style="margin-top:0;margin-bottom:12px">Descarga un solo archivo <b>.json</b> para llevar tu evento completo a otra computadora Windows o macOS.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button type="button" class="btn bBlue" id="btnExportBackup">💾 Descargar respaldo completo</button>
+                <button type="button" class="btn bGray" id="btnImportBackup">📂 Restaurar respaldo</button>
+                <input type="file" id="fullBackupFile" accept=".json,application/json" style="display:none">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TAB ESTADO DEL JUEGO ===== -->
+      <div class="tabContent" id="tcS">
+        <div class="card" style="margin-bottom:14px">
+          <h2 style="color:var(--gold);margin:0 0 12px;font-size:18px">Estado actual de la partida</h2>
+          <div id="statusPanel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;font-size:14.5px"></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+          <button type="button" class="btn bGreen" id="btnInitGame">▶ Iniciar / Reiniciar Juego</button>
+          <button type="button" class="btn bBlue" id="btnPreviewOrder">🎲 Preparar orden aleatorio</button>
+          <button type="button" class="btn bGray" id="btnForgetFirst">↻ Permitir cualquier inicio</button>
+          <button type="button" class="btn bRed" id="btnHardReset">🗑 Reset Total</button>
+        </div>
+        <div id="randomPreview" class="card" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL DE CONTROL ==================== -->
+    <section class="view" id="vCtrl">
+      <div class="ctrlSubNav">
+        <button type="button" class="ctrlSubBtn active" data-ctrl-pane="ctrlPregunta">🎮 Control del juego</button>
+        <button type="button" class="ctrlSubBtn" data-ctrl-pane="ctrlMarcador">🏁 Cierre y ajustes</button>
+        <button type="button" class="ctrlSubBtn" data-ctrl-pane="ctrlBotoneras">📱 Botoneras / QR</button>
+        <span id="cGameModeChip" style="margin-left:auto;font-size:12.5px;font-weight:700;color:#86e2ff;background:rgba(7,183,242,.12);border:1px solid rgba(7,183,242,.3);padding:6px 12px;border-radius:999px">Modo: —</span>
+      </div>
+
+      <!-- BARRA DE CONTROL DE PARTIDA (INICIAR / PAUSAR / REINICIAR / DETENER) -->
+      <div class="ctrlLifecycleBar">
+        <div class="ctrlLifecycleLabel">
+          <span class="ctrlLifecycleDot" id="ctrlStateDot"></span>
+          <span id="ctrlLifecycleStatus">Partida sin iniciar</span>
+        </div>
+        <div class="ctrlLifecycleBtns">
+          <button type="button" class="btn bGreen btnSm" id="btnCtrlStart">▶ Iniciar juego</button>
+          <button type="button" class="btn bGold btnSm" id="btnCtrlPause" disabled>⏸ Pausar</button>
+          <button type="button" class="btn bBlue btnSm" id="btnCtrlRestart" disabled>🔄 Reiniciar</button>
+          <button type="button" class="btn bRed btnSm" id="btnCtrlStop" disabled>⏹ Detener</button>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="ctrlMetricsRow">
+        <div class="ctrlMetric"><span>Ronda</span><strong id="cRound">0 / 0</strong></div>
+        <div class="ctrlMetric gold"><span>Banco en juego</span><strong id="cPoints">0</strong></div>
+        <div class="ctrlMetric danger"><span>Tachas (X)</span><strong id="cErrors">0 / 3</strong></div>
+        <div class="ctrlMetric"><span>Fase actual</span><strong id="cPhase" style="font-family:var(--font-sans);font-size:18px;padding-top:6px">Sin iniciar</strong></div>
+      </div>
+
+      <!-- SUB-PANEL 1: CONTROL DE RONDA -->
+      <div class="ctrlPanel active" id="ctrlPregunta">
+        <div class="liveScoreGrid">
+          <div class="liveTeamCard" id="liveTeamCard1">
+            <div>
+              <div class="liveTeamName" id="cMainT1name">EQUIPO 1</div>
+              <div class="liveTeamScore" id="cMainT1score">0</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="btn bBlue btnSm" id="btnAward1">🏆 Dar banco</button>
+              <button type="button" class="btn bGreen btnSm" id="btnAddPts1">+ Pts</button>
+            </div>
+          </div>
+          <div class="liveTeamCard" id="liveTeamCard2">
+            <div>
+              <div class="liveTeamName" id="cMainT2name">EQUIPO 2</div>
+              <div class="liveTeamScore" id="cMainT2score">0</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="btn bRed btnSm" id="btnAward2">🏆 Dar banco</button>
+              <button type="button" class="btn bGreen btnSm" id="btnAddPts2">+ Pts</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ctrlWorkspace">
+          <div class="ctrlMainCol">
+            <div class="ctrlQuestionBox">
+              <div class="lbl" style="margin:0">Pregunta actual</div>
+              <div id="cQuestion" class="ctrlQuestionText">Presiona Iniciar / Reiniciar Juego para comenzar.</div>
+            </div>
+
+            <div class="turnStatusBox">
+              <div class="turnPills">
+                <div class="turnPill"><div class="tLbl">Dueño de ronda</div><div class="tVal" id="cRoundOwner">—</div></div>
+                <div class="turnPill"><div class="tLbl">Responde ahora</div><div class="tVal" id="cActiveTeam">—</div></div>
+                <div class="turnPill"><div class="tLbl">Equipo que roba</div><div class="tVal" id="cStealTeam">—</div></div>
+              </div>
+              <div id="cAutoHelp" class="turnHelpLine">Inicia la partida para comenzar la primera ronda.</div>
+
+              <!-- Controles de cara a cara / inicio manual -->
+              <div class="manualStartBar" id="manualStartBar">
+                <button type="button" class="btn bGold btnSm" id="btnCoinToss">🪙 Lanzar volado 3D</button>
+                <button type="button" class="btn bBlue btnSm" id="btnStartT1">🎙️ Inicia Equipo 1</button>
+                <button type="button" class="btn bRed btnSm" id="btnStartT2">🎙️ Inicia Equipo 2</button>
+                <button type="button" class="btn bGreen btnSm" id="btnConfirmFaceoff" style="display:none">✅ Confirmar turno ahora</button>
+                <button type="button" class="btn bGray btnSm" id="btnResetStarter">↻ Cambiar inicio</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+                <div>
+                  <div class="lbl" style="margin:0">Respuestas del tablero</div>
+                  <div id="cAnswersHint" class="configHelp" style="margin:2px 0 0">Toca una respuesta para revelarla en la pantalla pública.</div>
+                </div>
+                <button type="button" class="btn bCyan btnSm" id="btnRevealAllPost" style="display:none" data-i18n="revealAllRemaining">👁 Revelar todas las faltantes</button>
+              </div>
+              <div id="cAnswers" class="ctrlAnswersList"></div>
+            </div>
+          </div>
+
+          <aside class="ctrlSideCol">
+            <div class="card">
+              <div class="lbl" style="margin-bottom:10px">Acciones de ronda</div>
+              <div class="ctrlActionGrid">
+                <button type="button" class="btn bRed" id="btnAddErr" data-i18n="addX">❌ Agregar X</button>
+                <button type="button" class="btn bGray" id="btnRemoveErr" data-i18n="removeX">↩ Quitar X</button>
+                <button type="button" class="btn bPurple" id="btnNextQ" data-i18n="nextQuestion">▶ Siguiente Pregunta</button>
+                <button type="button" class="btn bOrange" id="btnToggleSteal" data-i18n="stealMode">🔄 Modo Robo</button>
+                <button type="button" class="btn bCyan" id="btnPassBoard" style="display:none" data-i18n="passTurn">⇄ Pasar tablero al rival</button>
+                <button type="button" class="btn bGray btnSm" id="btnCloseNoPoints">⚪ Cerrar ronda sin puntos</button>
+              </div>
+            </div>
+
+            <div class="card" id="ctrlSideBuzzerCard">
+              <div class="lbl" style="margin-bottom:8px">Estado de botoneras</div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div class="deviceCard" id="sideDev1"><span class="deviceDot" id="sideDot1"></span><div><b id="sideDevName1">Equipo 1</b><div id="sideDevState1" class="configHelp" style="margin:0">Desconectado</div></div></div>
+                <div class="deviceCard" id="sideDev2"><span class="deviceDot" id="sideDot2"></span><div><b id="sideDevName2">Equipo 2</b><div id="sideDevState2" class="configHelp" style="margin:0">Desconectado</div></div></div>
+              </div>
+              <div style="display:flex;gap:6px;margin-top:10px">
+                <button type="button" class="btn bGreen btnSm" id="btnBuzzerReadyQuick" style="flex:1">🟢 Activar</button>
+                <button type="button" class="btn bGray btnSm" id="btnBuzzerLockQuick" style="flex:1">🔒 Bloquear</button>
+              </div>
+              <div id="sideBuzzerNote" class="configHelp" style="margin-top:8px"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 2: CIERRE Y AJUSTES -->
+      <div class="ctrlPanel" id="ctrlMarcador">
+        <div class="configGrid2">
+          <div class="card">
+            <h3 class="configSectionTitle">🏆 Finalizar juego y declarar ganador</h3>
+            <label class="lbl" for="winnerMode">Elegir ganador</label>
+            <select class="ifield" id="winnerMode" style="margin-bottom:12px">
+              <option value="auto">Automático (mayor puntaje)</option>
+              <option value="1" id="winnerOpt1">Gana Equipo 1</option>
+              <option value="2" id="winnerOpt2">Gana Equipo 2</option>
+              <option value="tie">Empate</option>
+            </select>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn bGold" id="btnFinishGame">🏆 Declarar ganador</button>
+              <button type="button" class="btn bBlue" id="btnTestWinSfx">👏 Probar aplausos</button>
+              <button type="button" class="btn bGray" id="btnClearWinner">Ocultar ganador</button>
+            </div>
+            <div id="winnerStatus" class="configHelp" style="margin-top:10px"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="configSectionTitle">🔧 Ajuste manual de marcador</h3>
+            <div style="display:grid;grid-template-columns:1fr 110px auto auto;gap:8px;align-items:center">
+              <select class="ifield" id="adjTeam">
+                <option value="1">Equipo 1</option>
+                <option value="2">Equipo 2</option>
+              </select>
+              <input class="ifield" id="adjAmt" type="number" min="1" placeholder="Puntos">
+              <button type="button" class="btn bGreen" id="btnAdjPlus">+</button>
+              <button type="button" class="btn bRed" id="btnAdjMinus">−</button>
+            </div>
+            <div class="configHelp">Úsalo para correcciones rápidas durante el evento.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 3: BOTONERAS Y QR -->
+      <div class="ctrlPanel" id="ctrlBotoneras">
+        <div class="configGrid2" style="margin-bottom:14px">
+          <div class="card">
+            <h3 class="configSectionTitle">📱 Celulares conectados</h3>
+            <div id="buzzerConnBanner" class="configHelp" style="margin:0 0 10px;color:#86e2ff;font-weight:700">Conectando...</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+              <div class="deviceCard" id="mainDev1"><span class="deviceDot" id="mainDot1"></span><div><b id="mainDevName1">Equipo 1</b><div id="mainDevState1" class="configHelp" style="margin:0">Desconectado</div></div></div>
+              <div class="deviceCard" id="mainDev2"><span class="deviceDot" id="mainDot2"></span><div><b id="mainDevName2">Equipo 2</b><div id="mainDevState2" class="configHelp" style="margin:0">Desconectado</div></div></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn bGreen btnSm" id="btnBuzzerReset">🟢 Activar / limpiar botonera</button>
+              <button type="button" class="btn bGray btnSm" id="btnBuzzerLock">🔒 Bloquear botonera</button>
+              <button type="button" class="btn bBlue btnSm" id="btnCopyLinks">📋 Copiar ligas</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="configSectionTitle">⚖️ Modo justo / empate técnico</h3>
+            <div class="configGrid2">
+              <div>
+                <label class="lbl" for="buzzerFairMode">Criterio</label>
+                <select class="ifield" id="buzzerFairMode">
+                  <option value="random">Modo justo automático (sorteo en empate)</option>
+                  <option value="first">Clásico (gana la primera señal)</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" for="buzzerTieMs">Margen de empate (ms)</label>
+                <input class="ifield" id="buzzerTieMs" type="number" min="0" max="500" step="10" value="120">
+              </div>
+            </div>
+            <div class="configHelp" style="margin-top:8px">Equilibra diferencias de latencia Wi-Fi entre celulares cuando ambos presionan casi al mismo tiempo.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="configSectionTitle">📷 Códigos QR para celulares y pantalla externa</h3>
+          <div id="buzzerLinksInfo" class="configHelp" style="margin:0 0 10px"></div>
+          <div id="buzzerQrGrid" class="qrGrid"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/shared/offline-xlsx.js"></script>
+  <script src="/js/shared/dialogs.js"></script>
+  <script src="/js/shared/i18n.js"></script>
+  <script src="/js/shared/audio.js"></script>
+  <script src="/js/shared/board-renderer.js"></script>
+  <script src="/js/controller/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Botonera Digital — 100 Adventistas Dijeron</title>
+  <link rel="stylesheet" href="/css/theme.css">
+  <style>
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: radial-gradient(circle at top, rgba(7, 183, 242, 0.2), #060d19 60%);
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .phoneShell {
+      width: min(460px, 100%);
+      border-radius: 26px;
+      padding: 24px 20px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(6, 13, 25, 0.98));
+      border: 2px solid var(--teamColor, #1e40af);
+      box-shadow: 0 0 50px var(--teamGlow, rgba(30, 64, 175, 0.35)), 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .phoneLogo { max-width: 82px; max-height: 54px; object-fit: contain; margin: 0 auto 8px; display: block; }
+    .phoneKicker { font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: #86e2ff; font-weight: 800; }
+    .phoneTeam { font-family: var(--font-display); font-size: clamp(32px, 8vw, 48px); color: #fff; margin: 4px 0 14px; }
+    .buzzerBtn {
+      width: min(260px, 68vw);
+      height: min(260px, 68vw);
+      border-radius: 50%;
+      border: 8px solid rgba(255, 255, 255, 0.28);
+      background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.25), var(--teamColor, #1e40af) 55%, #091120 100%);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 7vw, 38px);
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 16px 38px var(--teamGlow, rgba(30, 64, 175, 0.45)), inset 0 6px 18px rgba(255, 255, 255, 0.28);
+      transition: transform 0.08s ease, filter 0.15s ease;
+    }
+    .buzzerBtn:active:not(.locked) { transform: scale(0.93); }
+    .buzzerBtn.locked { filter: grayscale(0.7) brightness(0.55); cursor: not-allowed; box-shadow: none; }
+    .phoneStatus {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(11, 19, 36, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      font-size: 15px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .phoneStatus.ready { border-color: #22c55e; color: #86efac; }
+    .phoneStatus.win { border-color: #ffd238; color: #ffd238; }
+    .phoneStatus.lose { border-color: #ef4444; color: #fca5a5; }
+    .phoneTiny { margin-top: 12px; font-size: 12px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="phoneShell" id="phoneShell">
+    <img id="phoneLogo" class="phoneLogo" src="/assets/logo-ja.png" alt="Logo">
+    <div id="phoneKicker" class="phoneKicker">100 Adventistas Dijeron</div>
+    <div id="phoneTeam" class="phoneTeam">EQUIPO 1</div>
+    <button type="button" id="buzzerBtn" class="buzzerBtn locked">PRESIONAR</button>
+    <div id="phoneStatus" class="phoneStatus">Conectando con el servidor...</div>
+    <div id="phoneTiny" class="phoneTiny">Mantén esta pantalla encendida en la misma red Wi-Fi.</div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/shared/dialogs.js"></script>
+  <script src="/js/buzzer/buzzer-app.js"></script>
+</body>
+</html>

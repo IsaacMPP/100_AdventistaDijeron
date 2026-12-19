@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantalla Pública — 100 Adventistas Dijeron</title>
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/board.css">
+</head>
+<body class="publicMode">
+  <div id="vBoard">
+    <div class="boardShell">
+      <div class="publicToolbar" id="publicToolbar">
+        <button type="button" id="btnFullscreen">⛶ Pantalla completa</button>
+        <button type="button" class="publicAudioBtn" id="btnPublicAudio">🔊 Activar audio</button>
+        <button type="button" id="btnHideBar">Ocultar barra</button>
+        <span class="publicHint" id="publicConnState">🟢 Conectando...</span>
+      </div>
+      <button type="button" class="publicToolbarRevealBtn" id="btnShowBar" style="display:none">⚙ Barra</button>
+
+      <div class="bulbRow" id="bulbTop"></div>
+
+      <div class="jaHeader">
+        <div class="jaBrand">
+          <div class="jaLogoWrap"><img id="brandLogoPublic" class="jaLogo" src="/assets/logo-ja.png" alt="Logo"></div>
+          <div class="jaHeading">
+            <div id="brandKickerPublic" class="jaKicker">Ministerio Joven Adventista</div>
+            <div id="brandTitlePublic" class="jaTitle">100 Adventistas Dijeron</div>
+            <div id="brandSubtitlePublic" class="jaSubtitle">Dinámico · juvenil · estilo JA</div>
+          </div>
+        </div>
+        <div class="heroBadge">
+          <div class="small" id="bModeLabel">Modo concurso</div>
+          <div class="big" id="bRoundHero">RONDA 0</div>
+        </div>
+      </div>
+
+      <div class="scoreGrid">
+        <div class="teamBox" id="bT1box">
+          <div id="bT1name" class="teamName">EQUIPO 1</div>
+          <div id="bT1score" class="teamScore">0</div>
+          <div id="bT1tag" class="teamTurnTag" style="display:none"></div>
+        </div>
+
+        <div class="centerPanel">
+          <div class="pointsBox">
+            <div class="pointsLabel" id="bPointsLabel">Puntos en juego</div>
+            <div id="bPoints" class="pointsValue">0</div>
+          </div>
+          <div class="roundMeta">
+            <div id="bRound" class="roundPill">RONDA 0</div>
+            <div id="bDoubleBadge" class="doublePill" style="display:none">★ x2</div>
+          </div>
+          <div id="bXmarks" class="xTrack"></div>
+        </div>
+
+        <div class="teamBox" id="bT2box">
+          <div id="bT2name" class="teamName">EQUIPO 2</div>
+          <div id="bT2score" class="teamScore">0</div>
+          <div id="bT2tag" class="teamTurnTag" style="display:none"></div>
+        </div>
+      </div>
+
+      <div class="questionBanner">
+        <div class="questionLabel" id="bQuestionLabel">Pregunta actual</div>
+        <div id="bQuestion" class="questionText">ESPERANDO INICIAR JUEGO</div>
+      </div>
+
+      <div id="bAnswers" class="answersGrid"></div>
+
+      <div class="bulbRow" id="bulbBot" style="margin-top:10px"></div>
+
+      <div id="bigX"></div>
+
+      <div id="buzzerWinnerOverlay" class="buzzerWinnerOverlay">
+        <div class="buzzerWinnerCard" id="buzzerWinnerCard">
+          <div class="buzzerWinnerLabel">Presionó primero</div>
+          <div class="buzzerWinnerName" id="buzzerWinnerName">EQUIPO</div>
+          <div class="buzzerWinnerSub">Tiene el turno de responder</div>
+        </div>
+      </div>
+
+      <div id="winnerOverlay">
+        <div id="winnerCard">
+          <div id="winnerTitle">¡JUEGO TERMINADO!</div>
+          <div id="winnerName">GANADOR</div>
+          <div id="winnerScores">0 - 0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/shared/i18n.js"></script>
+  <script src="/js/shared/audio.js"></script>
+  <script src="/js/shared/board-renderer.js"></script>
+  <script src="/js/public/public-app.js"></script>
+</body>
+</html>
